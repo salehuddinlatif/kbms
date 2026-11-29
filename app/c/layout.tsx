@@ -8,7 +8,7 @@ export default async function RetailerLayout({ children }: { children: React.Rea
     { href: "/c/orders", label: "My orders" },
     { href: "/c/invoices", label: "Invoices" },
     { href: "/c/pay", label: "Payments" },
-    ...(s.allowedModels.includes("consignment") ? [{ href: "/c/consignment", label: "Consignment" }] : []),
+    ...(s.allowedModels.includes("consignment") ? [{ href: "/c/consignment", label: "Consignment" }, { href: "/c/programme", label: "Programme" }] : []),
   ];
   return <Shell s={s} nav={nav}>{children}</Shell>;
 }
