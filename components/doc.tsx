@@ -9,7 +9,7 @@ export function DocPage({ title, number, meta, to, children, footer }: { title: 
       <div className="no-print mb-6 flex justify-end"><PrintButton /></div>
       <div className="flex items-start justify-between border-b-2 border-[var(--brand)] pb-4">
         <div>
-          <div className="text-xl font-bold text-[var(--brand)]">{brand.name}</div>
+          {brand.logo ? <img src={brand.logo} alt={brand.name} className="h-12 w-auto" /> : <div className="text-xl font-bold text-[var(--brand)]">{brand.name}</div>}
           {brand.tagline && <div className="text-stone-500">{brand.tagline}</div>}
           <div className="mt-1 text-xs text-stone-500">{process.env.NEXT_PUBLIC_BRAND_ADDRESS ?? ""}</div>
         </div>

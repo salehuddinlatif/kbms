@@ -9,4 +9,11 @@ export const dateTime = (d: string | null | undefined) =>
 export const brand = {
   name: process.env.NEXT_PUBLIC_BRAND_NAME || "Your Brand",
   tagline: process.env.NEXT_PUBLIC_BRAND_TAGLINE || "",
+  logo: toUrl(process.env.NEXT_PUBLIC_BRAND_LOGO),
 };
+
+// Logo can be a full URL or a file in /public (with or without the leading slash).
+function toUrl(v: string | undefined) {
+  if (!v) return "";
+  return /^https?:\/\//.test(v) || v.startsWith("/") ? v : `/${v}`;
+}

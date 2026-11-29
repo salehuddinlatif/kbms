@@ -2,20 +2,19 @@ import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import { Flash } from "./flash";
 import { brand } from "@/lib/format";
+import { BrandLogo } from "./brand-logo";
 import type { Session } from "@/lib/session";
 
 export function Shell({ s, nav, children }: { s: Session; nav: { href: string; label: string }[]; children: ReactNode }) {
   const area = s.orgType === "brand_owner" ? "Back office" : s.orgType === "supplier" ? "Supplier portal" : "Retailer portal";
   return (
     <div className="min-h-screen">
-      <header className="border-b border-stone-200 bg-white">
+      <header className="border-b-4 border-[var(--accent)] bg-white">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
           <div className="flex items-center gap-3">
-            <div className="grid h-9 w-9 place-items-center rounded-lg bg-[var(--brand)] text-sm font-bold text-white">
-              {brand.name.slice(0, 1)}
-            </div>
+            <BrandLogo className="h-9" />
             <div className="leading-tight">
-              <div className="text-sm font-semibold">{brand.name}</div>
+              <div className="text-sm font-semibold text-[var(--brand)]">{brand.tagline || brand.name}</div>
               <div className="text-xs text-stone-500">{area} · {s.orgName}</div>
             </div>
           </div>

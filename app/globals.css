@@ -1,10 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --brand: #7a4b1e; /* A's brand colour — change here */
+  /* A's brand palette (PakJohn) — change here */
+  --brand: #0b4d1f;        /* hijau PakJohn */
+  --brand-dark: #003314;
+  --accent: #f7c114;       /* kuning */
+  --accent-soft: #fdf0c2;
+  --cream: #fbf3de;
 }
 body {
-  background: #faf8f5;
+  background: var(--cream);
   color: #1c1917;
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }

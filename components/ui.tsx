@@ -80,7 +80,7 @@ export function Badge({ v }: { v: string | null | undefined }) {
 
 export function Button({ children, variant = "primary", name, value, className = "" }: { children: ReactNode; variant?: "primary" | "ghost" | "danger"; name?: string; value?: string; className?: string }) {
   const v = {
-    primary: "bg-[var(--brand)] text-white hover:opacity-90",
+    primary: "bg-[var(--brand)] text-white hover:bg-[var(--brand-dark)]",
     ghost: "border border-stone-300 bg-white text-stone-700 hover:bg-stone-50",
     danger: "border border-rose-300 bg-white text-rose-700 hover:bg-rose-50",
   }[variant];
